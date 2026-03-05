@@ -44,8 +44,7 @@ The project uses **three Kaggle datasets** loaded from the `/kaggle/input/` dire
 | Dataset File | Description |
 |---|---|
 | `Student_Mental_Health_With_Status.csv` | Primary dataset — 600 rows × 12 columns with assigned mental health status labels |
-| `Student_Mental_Health_.csv` | Supplementary student mental health survey data |
-| `Combined Data.csv` | Combined mental health data for extended analysis |
+
 
 ### 📌 Dataset Columns
 
@@ -116,32 +115,6 @@ Five models are trained and evaluated:
 
 [**Optuna**](https://optuna.org/) is used for automated hyperparameter search (50 trials each) on both Random Forest and XGBoost.
 
-### Random Forest — Search Space
-
-| Parameter | Range |
-|---|---|
-| `n_estimators` | 50 – 300 |
-| `max_depth` | 3 – 15 |
-| `min_samples_split` | 2 – 10 |
-| `min_samples_leaf` | 1 – 5 |
-| `max_features` | `sqrt`, `log2` |
-
-**Best RF Parameters:** `n_estimators=121`, `max_depth=10`, `min_samples_split=8`, `min_samples_leaf=3`, `max_features='log2'`
-**Best CV Accuracy:** `68.67%`
-
-### XGBoost — Search Space
-
-| Parameter | Range |
-|---|---|
-| `n_estimators` | 50 – 300 |
-| `max_depth` | 3 – 10 |
-| `learning_rate` | 0.01 – 0.30 |
-| `subsample` | 0.6 – 1.0 |
-| `colsample_bytree` | 0.6 – 1.0 |
-| `gamma` | 0 – 5 |
-
-**Best XGB Parameters:** `n_estimators=268`, `max_depth=7`, `learning_rate=0.161`, `subsample=0.613`, `colsample_bytree=0.973`, `gamma=2.710`
-**Best CV Accuracy (stratified):** `71.25%`
 
 ---
 
@@ -154,8 +127,8 @@ Five models are trained and evaluated:
 | Logistic Regression (Baseline) | 66.67% |
 | Random Forest (Baseline) | 66.67% |
 | MLP Neural Network | 66.67% |
-| Random Forest (Optuna-tuned) | 68.67% (CV) |
-| XGBoost (Optuna-tuned, CV) | **71.25%** (CV) |
+| Random Forest (Optuna-tuned) | 68.67%  |
+| XGBoost (Optuna-tuned, CV) | **71.25%**  |
 | XGBoost (Optuna-tuned, Test) | 66.67% |
 | Stacking Ensemble (XGB + RF) | 68.33% |
 
@@ -234,9 +207,7 @@ Click the badge below to open the notebook directly in Kaggle:
    ```
 
 3. **Download the datasets** from Kaggle:
-   - [Student Mental Health With Status](https://www.kaggle.com/datasets/9212496) (`sourceId: 14423349`)
-   - [Combined Data](https://www.kaggle.com/datasets/9217764) (`sourceId: 14431564`)
-   - [Student Health](https://www.kaggle.com/datasets/9283774) (`sourceId: 14535616`)
+   - [Student Mental Health With Status](https://www.kaggle.com/datasets/9212496) (`sourceId: 14423349`))
 
    Place the CSV files in a local `./input/` directory and update the file paths in the notebook accordingly.
 
